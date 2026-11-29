@@ -1,0 +1,6 @@
+system/etc/mihomo/
+*mihomo*
+fish_history
+*.bak
+*.log
+*.history

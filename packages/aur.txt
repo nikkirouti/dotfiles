@@ -1,0 +1,4 @@
+google-chrome
+mihomo-bin
+physlock
+xautolock

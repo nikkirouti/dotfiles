@@ -1,0 +1,27 @@
+[global]
+    font = Terminess Nerd Font Mono 14
+    frame_width = 2
+    frame_color = "#ffffff"
+    separator_color = "#333333"
+    separator_height = 2
+    corner_radius = 0
+    origin = top-right
+    offset = (30, 30)
+    width = (350, 550)
+    padding = 16
+    horizontal_padding = 20
+    line_height = 4
+
+[urgency_low]
+    background = "#000000"
+    foreground = "#ffffff"
+    timeout = 3
+
+[urgency_normal]
+    background = "#000000"
+    foreground = "#ffffff"
+    timeout = 5
+
+[play_sound]
+    summary= "*"
+    script = /home/nikki/.local/bin/dunst-sound.sh

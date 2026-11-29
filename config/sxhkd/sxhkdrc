@@ -1,0 +1,80 @@
+super + Return
+	kitty
+
+super + space
+	dmenu_run -i -fn "Terminess Nerd Font Mono:size=12" -nb "#000000" -nf "#666666" -sb "#ffffff" -sf "#000000"
+
+super + q
+	bspc node -c
+
+super + f
+	bspc query -N -n focused.fullscreen && bspc node -t tiled || bspc node -t fullscreen
+
+super + {1-3}
+	bspc desktop -f '^{1-3}'
+
+super + shift + {1-3}
+	bspc node -d '^{1-3}'
+
+super + {Left,Right}
+	bspc node -f {prev,next}.local.!hidden.window
+
+super + l
+	physlock -d -s
+
+super + alt + l
+	killall clipmenud xsel;  bspc quit
+
+super + shift + p
+	~/.local/bin/toggle-gamemode.sh
+
+XF86AudioRaiseVolume
+	pamixer -i 5 --unmute && notify-send -u low -h string:x-dunst-stack-tag:volume "Volume level" "$(pamixer --get-volume-human)"
+
+XF86AudioLowerVolume
+	pamixer -d 5 --unmute && notify-send -u low -h string:x-dunst-stack-tag:volume "Volume level" "$(pamixer --get-volume-human)"
+
+XF86AudioMute
+	pamixer -t && notify-send -u low -h string:x-dunst-stack-tag:volume "Volume level" "$(pamixer --get-volume-human)"
+
+XF86AudioPlay
+	playerctl play-pause
+
+XF86AudioStop
+	playerctl stop
+
+XF86AudioNext
+	playerctl next
+
+XF86AudioPrev
+	playerctl previous
+
+Print
+	maim -u ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png && notify-send -u low "Screenshot" "Screen saved in Pictures/Screenshots"
+
+super + shift + s
+	maim -s -u | xclip -selection clipboard -t image/png && notify-send -u low "Screenshot" "Area copied to clipboard"
+
+super + x
+	~/.local/bin/powermenu.sh
+
+super + grave
+	~/.local/bin/scratchpad.sh
+
+alt + Tab
+	~/.local/bin/win-switch.sh
+
+super + e
+	kitty -e yazi
+
+ctrl + shift + Escape
+	kitty -e btop
+
+super + e
+	zeditor
+
+super + v
+	clipmenu -fn "Terminess Nerd Font Mono:size=12" -nb "#000000" -nf "#666666" -sb "#ffffff" -sf "#000000" -l 10
+
+super + b
+	google-chrome-stable

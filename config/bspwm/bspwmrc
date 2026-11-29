@@ -1,0 +1,34 @@
+#! /bin/sh
+
+dbus-update-activation-environment --systemd --all &
+
+xrandr --output HDMI-0 --primary --mode 1920x1080 --rate 74.97 &
+
+xset +dpms
+xset dpms 300 300 300
+
+xsetroot -solid "#000000" &
+
+setxkbmap -layout "us,ru" -option "grp:alt_shift_toggle" &
+
+pgrep -x sxhkd > /dev/null || sxhkd &
+pgrep -x clipmenud > /dev/null || clipmenud &
+pgrep -x dunst > /dev/null || dunst &
+pgrep -x xautolock > /dev/null || xautolock -time 2 -locker "physlock -s" &
+pgrep -f "music-notify.sh" > /dev/null || ~/.local/bin/music-notify.sh &
+
+bspc monitor -d 1 2 3
+
+bspc config border_width		1
+bspc config window_gap			1
+bspc config normal_border_color		"#1a1a1a"
+bspc config focused_border_color	"#ffffff"
+
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+~/.config/polybar/launch.sh &
+
+bspc rule -a Polkit-gnome-authentication-agent-1 state=floating center=true
+bspc rule -a scratchpad state=floating sticky=on center=true
+bspc rule -a pulsemixer state=floating center=true rectangle=750x450+0+0
+bspc rule -a Steam.desktop='^3' follow=on
+bspc rule -a Steam:Steam:Friends state=floating

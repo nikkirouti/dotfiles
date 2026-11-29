@@ -1,0 +1,20 @@
+{
+  "theme": "nikki-theme",
+  "ui_font_family": "Terminess Nerd Font",
+  "buffer_font_family": "Terminess Nerd Font Mono",
+  "buffer_font_size": 14.0,
+  "tab_bar": {
+    "show": true
+  },
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false
+  },
+  "scrollbar": {
+    "show": "system"
+  },
+  "project_panel": {
+    "folder_indicator": "chevron",
+    "file_icons": true
+  }
+}
