@@ -13,10 +13,10 @@ CHOSEN=$(printf "$OPTIONS" | dmenu \
 
 case "$CHOSEN" in
 	*Lock*)
-		physlock -s
+		~/.local/bin/lock.sh
 		;;
 	*Logout*)
-		killall clipmenud xsel 2>/dev/null
+		pkill -f '[clipmenud'; pkill -x clipnotify; pkill -x sxhkd
 		bspc quit
 		;;
 	*Reboot*)

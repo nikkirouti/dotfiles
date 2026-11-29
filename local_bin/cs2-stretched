@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# Запоминаем текущий режим (1920x1080 @ 75Hz)
+ORIG_MODE=$(nvidia-settings -q CurrentMetaMode -t)
+
+# Меняем виртуальный экран и входной вьюпорт на 1440x1080,
+# оставляя физический вывод 1920x1080+0+0 (растяжение на весь экран)
+STRETCH_MODE=$(printf '%s' "$ORIG_MODE" | sed -E 's/@[0-9]+x[0-9]+/@1440x1080/g; s/ViewPortIn=[0-9]+x[0-9]+/ViewPortIn=1440x1080/g')
+
+restore() {
+    nvidia-settings --assign "CurrentMetaMode=${ORIG_MODE}" >/dev/null 2>&1
+}
+trap restore EXIT INT TERM
+
+nvidia-settings --assign "CurrentMetaMode=${STRETCH_MODE}" >/dev/null 2>&1
+"$@"

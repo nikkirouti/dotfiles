@@ -20,10 +20,10 @@ super + {Left,Right}
 	bspc node -f {prev,next}.local.!hidden.window
 
 super + l
-	physlock -d -s
+	~/.local/bin/lock.sh
 
 super + alt + l
-	killall clipmenud xsel;  bspc quit
+	pkill -f '[clipmenud'; pkill -x clipnotify; pkill -x sxhkd; bspc quit
 
 super + shift + p
 	~/.local/bin/toggle-gamemode.sh

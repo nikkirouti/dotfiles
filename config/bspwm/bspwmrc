@@ -4,15 +4,22 @@ dbus-update-activation-environment --systemd --all &
 
 xrandr --output HDMI-0 --primary --mode 1920x1080 --rate 74.97 &
 
-xset +dpms
-xset dpms 300 300 300
+xset s off
+xset s noblank
+
+killall -q xidlehook
+xidlehook \
+	--detect-sleep \
+	--timer 120 "/home/nikki/.local/bin/lock.sh" "" \
+	--timer 180 "xset dpms force off" "xset dpms force on" \
+	--timer 300 "systemctl suspend" "" &
 
 xsetroot -solid "#000000" &
 
 setxkbmap -layout "us,ru" -option "grp:alt_shift_toggle" &
 
 pgrep -x sxhkd > /dev/null || sxhkd &
-pgrep -x clipmenud > /dev/null || clipmenud &
+pgrep -f clipmenud > /dev/null || clipmenud </dev/null >/dev/null 2>&1 &
 pgrep -x dunst > /dev/null || dunst &
 pgrep -x xautolock > /dev/null || xautolock -time 2 -locker "physlock -s" &
 pgrep -f "music-notify.sh" > /dev/null || ~/.local/bin/music-notify.sh &
@@ -32,3 +39,5 @@ bspc rule -a scratchpad state=floating sticky=on center=true
 bspc rule -a pulsemixer state=floating center=true rectangle=750x450+0+0
 bspc rule -a Steam.desktop='^3' follow=on
 bspc rule -a Steam:Steam:Friends state=floating
+bspc rule -a cs2 state=fullscreen
+bspc rule -a gamescope state=fullscreen
